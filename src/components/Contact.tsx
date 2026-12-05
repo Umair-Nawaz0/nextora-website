@@ -26,8 +26,15 @@ export default function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
-  const handleCopy = (text: string, type: "email" | "phone") => {
-    navigator.clipboard.writeText(text);
+  const handleCopy = async (text: string, type: "email" | "phone") => {
+    // navigator.clipboard is undefined outside secure contexts and writeText
+    // rejects when permission is denied; only show the "copied" state on success.
+    try {
+      if (!navigator.clipboard) return;
+      await navigator.clipboard.writeText(text);
+    } catch {
+      return;
+    }
     if (type === "email") {
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
