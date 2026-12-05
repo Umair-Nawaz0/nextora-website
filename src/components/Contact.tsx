@@ -112,6 +112,7 @@ export default function Contact() {
                     onClick={() => handleCopy(SITE_CONFIG.contact.email, "email")}
                     className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                     title="Copy Email"
+                    aria-label={copiedEmail ? "Email copied" : "Copy email address"}
                   >
                     {copiedEmail ? (
                       <Check className="w-4 h-4 text-emerald-400" />
@@ -167,6 +168,7 @@ export default function Contact() {
                     onClick={() => handleCopy(SITE_CONFIG.contact.phone, "phone")}
                     className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
                     title="Copy Phone"
+                    aria-label={copiedPhone ? "Phone number copied" : "Copy phone number"}
                   >
                     {copiedPhone ? (
                       <Check className="w-4 h-4 text-emerald-400" />
@@ -222,12 +224,15 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Full Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-200">
+                    <label htmlFor="contact-full-name" className="text-xs font-bold text-slate-200">
                       Full Name <span className="text-indigo-400">*</span>
                     </label>
                     <input
+                      id="contact-full-name"
+                      name="fullName"
                       type="text"
                       required
+                      autoComplete="name"
                       placeholder="e.g. John Doe"
                       value={formData.fullName}
                       onChange={(e) =>
@@ -239,12 +244,15 @@ export default function Contact() {
 
                   {/* Business Email */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-200">
+                    <label htmlFor="contact-email" className="text-xs font-bold text-slate-200">
                       Your Email <span className="text-indigo-400">*</span>
                     </label>
                     <input
+                      id="contact-email"
+                      name="email"
                       type="email"
                       required
+                      autoComplete="email"
                       placeholder="john@business.com"
                       value={formData.email}
                       onChange={(e) =>
@@ -258,11 +266,14 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Company Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-200">
+                    <label htmlFor="contact-company" className="text-xs font-bold text-slate-200">
                       Company / Practice Name
                     </label>
                     <input
+                      id="contact-company"
+                      name="company"
                       type="text"
+                      autoComplete="organization"
                       placeholder="e.g. Apex Health & Aesthetics"
                       value={formData.company}
                       onChange={(e) =>
@@ -274,10 +285,12 @@ export default function Contact() {
 
                   {/* Service of Interest */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-200">
+                    <label htmlFor="contact-service" className="text-xs font-bold text-slate-200">
                       Solution of Interest
                     </label>
                     <select
+                      id="contact-service"
+                      name="service"
                       value={formData.service}
                       onChange={(e) =>
                         setFormData({ ...formData, service: e.target.value })
@@ -295,10 +308,12 @@ export default function Contact() {
 
                 {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-200">
+                  <label htmlFor="contact-message" className="text-xs font-bold text-slate-200">
                     Project Details &amp; Current Bottlenecks <span className="text-indigo-400">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     required
                     rows={4}
                     placeholder="Describe your current manual tasks, volume of booking inquiries, or systems you want connected (WhatsApp, Google Calendar, CRM, etc.)..."
