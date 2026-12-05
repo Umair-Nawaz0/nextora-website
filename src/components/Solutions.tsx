@@ -66,6 +66,8 @@ export default function Solutions() {
             return (
               <button
                 key={item.id}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveSolutionId(item.id)}
                 className={`flex items-center gap-3.5 px-6 py-4 rounded-2xl text-sm font-bold transition-all duration-200 text-left cursor-pointer ${
                   isActive

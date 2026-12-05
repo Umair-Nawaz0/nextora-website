@@ -178,6 +178,7 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <span className="text-indigo-300 font-medium">100% Deterministic AI Systems</span>
             <button
+              type="button"
               onClick={scrollToTop}
               className="p-2 rounded-xl bg-[#080d22] border border-indigo-500/30 hover:border-indigo-400 text-slate-300 hover:text-white transition-colors flex items-center gap-1 cursor-pointer"
               title="Back to top"

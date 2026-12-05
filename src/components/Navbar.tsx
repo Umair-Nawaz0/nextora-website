@@ -90,6 +90,8 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-indigo-950/60 border border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -98,7 +100,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#070b1a]/98 border-b border-indigo-500/30 backdrop-blur-2xl px-5 pt-4 pb-7 space-y-2.5 animate-fadeIn shadow-2xl">
+        <div id="mobile-menu" className="lg:hidden bg-[#070b1a]/98 border-b border-indigo-500/30 backdrop-blur-2xl px-5 pt-4 pb-7 space-y-2.5 animate-fadeIn shadow-2xl">
           {SITE_CONFIG.navItems.map((item) => (
             <a
               key={item.href}
